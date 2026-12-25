@@ -22,6 +22,9 @@ const cartRoutes = require("./routes/routesForCustomer/cartRouts");
 const customerReview = require("./routes/routesForCustomer/customerReviewRouts");
 const aiRoutes =require("./routes/aiRoutes");
 
+//aichat
+const aiChatRoutes = require("./routes/aiChatRoutes");
+
 const { connectDB } = require("./config/db");
 const { logger, requestLogger } = require("./services/loggerService");
 
@@ -73,6 +76,10 @@ app.use(productRoutes);
 app.use(cartRoutes);
 app.use(customerReview);
 app.use("/api/ai/",aiRoutes);
+
+//aichat
+app.use("/api/ai/chat", aiChatRoutes);
+
 
 app.get("/test", async (req, res) => {
     try {
