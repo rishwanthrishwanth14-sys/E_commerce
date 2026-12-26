@@ -272,6 +272,71 @@ const addStock = async (productId, quantity, updatedBy) => {
     return rows[0];
 };
 
+
+// AI PRODUCT SEARCH
+const searchProducts = async (filters = {}) => {
+
+    const {
+        keyword,
+        maxPrice,
+        inStock,
+        limit = 5
+    } = filters;
+
+    let sql = `
+        SELECT
+            product_id AS productId,
+            product_name AS productName,
+            description,
+            sku,
+            price,
+            quantity,
+            image
+        FROM product
+        WHERE deleted_at IS NULL
+        AND status = 1
+    `;
+
+    const values = [];
+
+    // Search by product name or description
+    if (keyword) {
+        sql += `
+            AND (
+                product_name LIKE ?
+                OR description LIKE ?
+            )
+        `;
+
+        values.push(`%${keyword}%`, `%${keyword}%`);
+    }
+
+    // Filter by maximum price
+    if (maxPrice !== undefined && maxPrice !== null) {
+        sql += ` AND price <= ?`;
+        values.push(maxPrice);
+    }
+
+    // Show only available products
+    if (inStock === true) {
+        sql += ` AND quantity > 0`;
+    }
+
+    sql += ` ORDER BY price ASC LIMIT ?`;
+
+    const safeLimit = Math.min(
+        Math.max(Number(limit) || 5, 1),
+        10
+    );
+
+    values.push(safeLimit);
+
+    const [rows] = await mysqlPool.execute(sql, values);
+
+    return rows;
+};
+
+
 module.exports = {
     createOneProduct,
     getAllProducts,
@@ -279,5 +344,6 @@ module.exports = {
     updateProductById,
     decrementProductQuantity,
     deleteProductById,
-    addStock
+    addStock,
+    searchProducts
 };
