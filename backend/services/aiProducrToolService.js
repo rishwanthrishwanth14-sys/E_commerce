@@ -45,6 +45,8 @@ const runProductSearch = async (args = {}) => {
             inStock,
             limit
         });
+        console.log("PRODUCTS FROM MYSQL:", products);
+        console.log("PRODUCT COUNT:", products.length);
 
         // Return actual database results
         return {

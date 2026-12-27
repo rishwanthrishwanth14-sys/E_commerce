@@ -274,8 +274,8 @@ const addStock = async (productId, quantity, updatedBy) => {
 
 
 // AI PRODUCT SEARCH
-const searchProducts = async (filters = {}) => {
 
+const searchProducts = async (filters = {}) => {
     const {
         keyword,
         maxPrice,
@@ -285,44 +285,55 @@ const searchProducts = async (filters = {}) => {
 
     let sql = `
         SELECT
-            product_id AS productId,
-            product_name AS productName,
-            description,
-            sku,
-            price,
-            quantity,
-            image
-        FROM product
-        WHERE deleted_at IS NULL
-        AND status = 1
+            p.product_id AS productId,
+            p.product_name AS productName,
+            p.description,
+            p.sku,
+            p.price,
+            p.quantity,
+
+            COALESCE(
+                (
+                    SELECT pi.image
+                    FROM product_image pi
+                    WHERE pi.product_id = p.product_id
+                    AND pi.deleted_at IS NULL
+                    AND pi.status = 1
+                    ORDER BY pi.sort_order ASC, pi.image_id ASC
+                    LIMIT 1
+                ),
+                p.image
+            ) AS image
+
+        FROM product p
+
+        WHERE p.deleted_at IS NULL
+        AND p.status = 1
     `;
 
     const values = [];
 
-    // Search by product name or description
     if (keyword) {
         sql += `
             AND (
-                product_name LIKE ?
-                OR description LIKE ?
+                p.product_name LIKE ?
+                OR p.description LIKE ?
             )
         `;
 
         values.push(`%${keyword}%`, `%${keyword}%`);
     }
 
-    // Filter by maximum price
     if (maxPrice !== undefined && maxPrice !== null) {
-        sql += ` AND price <= ?`;
+        sql += ` AND p.price <= ?`;
         values.push(maxPrice);
     }
 
-    // Show only available products
     if (inStock === true) {
-        sql += ` AND quantity > 0`;
+        sql += ` AND p.quantity > 0`;
     }
 
-    sql += ` ORDER BY price ASC LIMIT ?`;
+    sql += ` ORDER BY p.price ASC LIMIT ?`;
 
     const safeLimit = Math.min(
         Math.max(Number(limit) || 5, 1),
@@ -335,6 +346,7 @@ const searchProducts = async (filters = {}) => {
 
     return rows;
 };
+
 
 
 module.exports = {
