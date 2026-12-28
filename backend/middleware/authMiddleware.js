@@ -9,7 +9,6 @@ const authenticate = (req, res, next) => {
         const authHeader =
             req.headers.authorization;
 
-            console.log(authHeader)
         // CHECK AUTHORIZATION HEADER
         if (!authHeader) {
             return res.status(401).json({
@@ -45,7 +44,6 @@ const authenticate = (req, res, next) => {
 // ADMIN ONLY
 // ============================================================
 const isAdmin = (req, res, next) => {
-    console.log("ADMIN CHECK:", req.user);
     if (
         !req.user ||
         req.user.isUser !== true ||

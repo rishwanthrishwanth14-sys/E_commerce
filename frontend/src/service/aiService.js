@@ -12,7 +12,7 @@ export const getProductReviewSummary = async (productId) =>{
 //ai chat
 
 export const sendAIChatMessage = async (message)=>{
-    const response = await api.post("api/ai/chat",{
+    const response = await api.post("/api/ai/chat",{
         message:message
     })
 
