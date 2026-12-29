@@ -1,6 +1,6 @@
 const { AIError, isTimeoutError } = require("./aiConfig");
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 const getGeminiConfig = () => {
     const apiKey = process.env.GEMINI_API_KEY?.trim();

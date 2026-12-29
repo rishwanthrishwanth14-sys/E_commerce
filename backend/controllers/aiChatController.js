@@ -301,12 +301,15 @@ const runGeminiChat = async (systemPrompt, userMessage, deadline) => {
                 products = foundProducts;
             }
 
-            responseParts.push({
-                functionResponse: {
-                    name: functionName,
-                    response: toolResult
-                }
-            });
+            const functionResponse = {
+                name: functionName,
+                response: toolResult
+            };
+            if (part.functionCall?.id) {
+                functionResponse.id = part.functionCall.id;
+            }
+
+            responseParts.push({ functionResponse });
         }
 
         contents.push({
