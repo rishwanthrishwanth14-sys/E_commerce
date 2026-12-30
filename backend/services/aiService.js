@@ -185,7 +185,7 @@ const generateReviewSummary = async (reviews) => {
 
     if (!provider) {
         throw new AIError(
-            "AI service is not configured. Set GEMINI_API_KEY or OLLAMA_BASE_URL.",
+            "AI service is not Available. Set GEMINI_API_KEY or OLLAMA_BASE_URL.",
             503,
             "AI_CONFIG_ERROR"
         );
