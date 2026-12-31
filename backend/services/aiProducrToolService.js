@@ -58,7 +58,7 @@ const runProductSearch = async (args = {}) => {
 
         return {
             success: false,
-            message: "Unable to search products"
+            message: "Currently Unable to search products"
         };
     }
 };
