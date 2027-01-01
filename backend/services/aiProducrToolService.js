@@ -27,7 +27,7 @@ const runProductSearch = async (args = {}) => {
                 maxPrice < 0
             )
         ) {
-            throw new Error("Invalid maximum price");
+            throw new Error("Invalid maximum price or price vealue bust be in number");
         }
 
         // Validate stock filter
